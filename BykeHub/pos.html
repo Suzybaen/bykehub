@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS - BykeHub Yamaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">BykeHub<br>YAMAHA</div>
+    <div class="menu">
+        <a href="byke.html">Dashboard</a>
+        <a class="active">POS</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="service.html">Service Orders</a>
+        <a>Reports</a>
+        <a>Users</a>
+        <a>Settings</a>
+    </div>
+    <div class="logout-btn">Logout</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="title">Point of Sale (POS)</div>
+
+    <div class="pos-container">
+
+        <!-- LEFT: PRODUCT BROWSER -->
+        <div class="product-panel">
+
+            <div class="search-bar">
+                <input type="text" placeholder="🔍 Search product name or code...">
+            </div>
+
+            <div class="filters">
+                <select>
+                    <option>All Categories</option>
+                </select>
+
+                <select>
+                    <option>All Subcategories</option>
+                </select>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img>
+                    <strong>Oil 1L</strong><br>
+                    Price: ₱150<br>
+                    Stock: 20
+                    <button>Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img>
+                    <strong>Tire 17"</strong><br>
+                    Price: ₱2200<br>
+                    Stock: 12
+                    <button>Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img>
+                    <strong>Spark Plug</strong><br>
+                    Price: ₱120<br>
+                    Stock: 34
+                    <button>Add to Cart</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT: CART -->
+        <div class="cart-panel">
+
+            <h3>Cart</h3>
+
+            <table class="cart-table">
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+                <tr>
+                    <td>Oil 1L</td>
+                    <td>x1</td>
+                    <td>150</td>
+                </tr>
+                <tr>
+                    <td>Tire 17"</td>
+                    <td>x2</td>
+                    <td>4400</td>
+                </tr>
+                <tr>
+                    <td>Spark Plug</td>
+                    <td>x1</td>
+                    <td>120</td>
+                </tr>
+            </table>
+
+            <div class="totals">
+                <div class="total-line">
+                    <span>CART TOTAL:</span>
+                    <span>₱4,670</span>
+                </div>
+            </div>
+
+            <label>Discount:</label>
+            <select class="discount-box">
+                <option>0%</option>
+                <option>5%</option>
+                <option>10%</option>
+            </select>
+
+            <label>Cash Received:</label>
+            <input type="number" class="amount-box">
+
+            <label>Change:</label>
+            <input type="text" class="amount-box" disabled>
+
+            <button class="pay-btn">Confirm Payment</button>
+            <button class="cancel-btn">Cancel Transaction</button>
+
+            <div class="quick-actions">
+                <strong>Quick Actions:</strong>
+                <div>• New Transaction</div>
+                <div>• Hold Order</div>
+                <div>• Saved Orders</div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

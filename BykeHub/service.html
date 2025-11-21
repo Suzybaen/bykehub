@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Service Orders</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #f3f4f6;
+        display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 230px;
+        background: #7b0f1c;
+        color: #fff;
+        height: 100vh;
+        padding: 25px 20px;
+        box-sizing: border-box;
+    }
+    .sidebar h2 {
+        margin-top: 0;
+        margin-bottom: 30px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+    .nav a {
+        display: block;
+        margin: 10px 0;
+        padding: 10px;
+        text-decoration: none;
+        color: #fff;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    .nav a:hover,
+    .nav .active {
+        background: #a31222;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+        flex-grow: 1;
+        padding: 25px 35px;
+    }
+    .title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    .subtitle {
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    /* SEARCH + FILTERS BAR */
+    .top-controls {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    .input, select {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #fff;
+        min-width: 160px;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+    th {
+        background: #f9fafb;
+        font-weight: 600;
+    }
+    tr:hover {
+        background: #f5f5f5;
+    }
+    .status-completed { color: green; font-weight: bold; }
+    .status-progress { color: #0059ff; font-weight: bold; }
+    .status-pending { color: #c48a00; font-weight: bold; }
+
+    /* ACTION BUTTONS */
+    .actions {
+        margin-top: 20px;
+    }
+    .btn {
+        padding: 12px 18px;
+        background: #7b0f1c;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 10px;
+        font-weight: 600;
+    }
+    .btn:hover {
+        background: #a31222;
+    }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>BykeHub YAMAHA</h2>
+    <div class="nav">
+        <a href="byke.html">Dashboard</a>
+        <a href="pos.html">POS</a>
+        <a href="inventory.html">Inventory</a>
+        <a class="active" href="#">Service Orders</a>
+        <a href="#">Reports</a>
+        <a href="#">Users</a>
+        <a href="#" style="margin-top:40px;">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="title">Service Orders</div>
+    <div class="subtitle">Manage motor repairs, job orders, and service status</div>
+
+    <!-- SEARCH + FILTERS -->
+    <div class="top-controls">
+        <input class="input" type="text" placeholder="🔍 Search service order…">
+        <select>
+            <option>Status (All)</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+        </select>
+        <select>
+            <option>Service Type (All)</option>
+            <option>Oil Change</option>
+            <option>General Repair</option>
+            <option>Tire Replacement</option>
+        </select>
+        <select>
+            <option>Sort By</option>
+            <option>Customer Name</option>
+            <option>Date</option>
+            <option>Status</option>
+        </select>
+    </div>
+
+    <!-- SERVICE ORDERS TABLE -->
+    <table>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Motorcycle</th>
+            <th>Service Type</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr>
+            <td>SO-00125</td>
+            <td>Juan Dela Cruz</td>
+            <td>Mio Sporty</td>
+            <td>Oil Change</td>
+            <td class="status-progress">In Progress</td>
+            <td>Nov 21, 2025</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+        <tr>
+            <td>SO-00112</td>
+            <td>Maria Santos</td>
+            <td>Yamaha Aerox</td>
+            <td>Brake Replacement</td>
+            <td class="status-pending">Pending</td>
+            <td>Nov 20, 2025</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+
+        <tr>
+            <td>SO-00098</td>
+            <td>Joel Ramirez</td>
+            <td>Mio i125</td>
+            <td>Full Service</td>
+            <td class="status-completed">Completed</td>
+            <td>Nov 18, 2025</td>
+            <td><button class="btn">View</button></td>
+        </tr>
+    </table>
+
+    <!-- BOTTOM ACTION BUTTONS -->
+    <div class="actions">
+        <button class="btn">+ Create Service Order</button>
+        <button class="btn">Print Job Orders</button>
+    </div>
+
+</div>
+
+</body>
+</html>

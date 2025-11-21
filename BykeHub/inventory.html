@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management - BykeHub Yamaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #eef1f5;
+        display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 240px;
+        background: #8A0F1A;
+        color: white;
+        height: 100vh;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 35px;
+        line-height: 1.2;
+    }
+
+    .menu a,
+    .submenu a {
+        display: block;
+        padding: 10px 10px;
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+        transition: .2s;
+    }
+
+    .menu a.active,
+    .menu a:hover,
+    .submenu a:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .submenu {
+        margin-left: 15px;
+        margin-bottom: 10px;
+    }
+
+    .logout-btn {
+        margin-top: auto;
+        background: #BD1D2D;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-align: center;
+        cursor: pointer;
+        transition: .2s;
+    }
+    .logout-btn:hover {
+        background: #d33040;
+    }
+
+    /* MAIN CONTENT AREA */
+    .main {
+        flex: 1;
+        padding: 35px 40px;
+    }
+
+    .title {
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+        display: flex;
+        gap: 20px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .top-bar input[type="text"] {
+        padding: 12px;
+        width: 260px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    .filters {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .filters select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    /* TABLE CONTAINER */
+    .table-container {
+        background: white;
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        text-align: left;
+        padding-bottom: 12px;
+        font-size: 14px;
+        border-bottom: 2px solid #ccc;
+    }
+
+    td {
+        padding: 12px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .status-in { color: #18a032; font-weight: 700; }
+    .status-low { color: #d6a000; font-weight: 700; }
+    .status-out { color: #d10000; font-weight: 700; }
+
+    .btn-edit {
+        padding: 6px 10px;
+        background: #0077ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .actions-bar {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+    }
+
+    .action-btn {
+        padding: 12px 15px;
+        background: #0059ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .action-btn.green { background: #18a032; }
+    .action-btn.gray { background: #6d6d6d; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">BykeHub<br>YAMAHA</div>
+
+    <div class="menu">
+        <a href="byke.html">Dashboard</a>
+        <a href="pos.html">POS</a>
+        <a class="active">Inventory ▶</a>
+
+        <!-- SUBMENU -->
+        <div class="submenu">
+            <a>• All Items</a>
+            <a>• Low Stock</a>
+            <a>• Incoming Stock</a>
+        </div>
+
+        <a href="service.html">Service Orders</a>
+        <a>Reports</a>
+        <a>Settings</a>
+    </div>
+
+    <div class="logout-btn">Logout</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="title">Inventory Management</div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <input type="text" placeholder="🔍 Search part name / code...">
+
+        <div class="filters">
+            <select>
+                <option>Category: All</option>
+            </select>
+
+            <select>
+                <option>Supplier: All</option>
+            </select>
+
+            <select>
+                <option>Stock Status: All</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+            </select>
+
+            <select>
+                <option>Sort by: Name</option>
+                <option>Price</option>
+                <option>Stock</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <h3>Inventory Table</h3>
+
+        <table>
+            <tr>
+                <th>Item Code</th>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Supplier</th>
+                <th>Stock</th>
+                <th>Reorder Level</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            <tr>
+                <td>10023</td>
+                <td>Brake Pads</td>
+                <td>Parts</td>
+                <td>Yamaha</td>
+                <td>120</td>
+                <td>50</td>
+                <td>₱350</td>
+                <td class="status-in">✔ In</td>
+                <td><button class="btn-edit">Edit</button></td>
+            </tr>
+
+            <tr>
+                <td>11254</td>
+                <td>Oil 1L</td>
+                <td>Fluids</td>
+                <td>Petron</td>
+                <td>15</td>
+                <td>20</td>
+                <td>₱150</td>
+                <td class="status-low">⚠ Low</td>
+                <td><button class="btn-edit">Edit</button></td>
+            </tr>
+
+            <tr>
+                <td>14092</td>
+                <td>Tire 17"</td>
+                <td>Tires</td>
+                <td>Dunlop</td>
+                <td>0</td>
+                <td>10</td>
+                <td>₱2200</td>
+                <td class="status-out">✖ Out</td>
+                <td><button class="btn-edit">Edit</button></td>
+            </tr>
+        </table>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions-bar">
+            <button class="action-btn green">+ Add New Item</button>
+            <button class="action-btn">Receive Stock</button>
+            <button class="action-btn gray">Print Inventory Report</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
